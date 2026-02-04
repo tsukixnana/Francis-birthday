@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Letter for Francis 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* BACKGROUND */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, #fff2a8, transparent 40%),
+        radial-gradient(circle at 80% 70%, #ffd84d, transparent 45%),
+        linear-gradient(120deg, #ffcc00, #ffe066);
+    overflow-x: hidden;
+}
+
+/* ENVELOPE */
+.envelope {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    height: 230px;
+    background: linear-gradient(#fdfdfd, #ececec);
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 55%;
+    background: linear-gradient(#e8e8e8, #dcdcdc);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(-180deg);
+}
+
+.hint {
+    position: absolute;
+    bottom: 16px;
+    width: 100%;
+    text-align: center;
+    color: #666;
+}
+
+.envelope.hidden {
+    display: none;
+}
+
+/* LETTER */
+.letter {
+    max-width: 780px;
+    margin: 90px auto;
+    padding: 60px 55px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #ffffff,
+            #ffffff 28px,
+            #fafafa 29px
+        );
+    border-radius: 20px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s ease;
+    position: relative;
+    text-align: center;
+}
+
+/* decorative border */
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 2px dashed rgba(230,57,70,0.35);
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CONTENT */
+h1 {
+    font-size: 3rem;
+    color: #e63946;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.gif-top {
+    width: 260px;
+    margin: 20px auto;
+    display: block;
+}
+
+.pikachu {
+    width: 200px;
+    margin: 25px auto;
+    display: block;
+}
+
+.message {
+    font-size: 1.25rem;
+    line-height: 1.9;
+    color: #222;
+    white-space: pre-line;
+    margin-top: 20px;
+}
+
+.signature {
+    margin-top: 40px;
+    font-size: 1.35rem;
+}
+
+.gif-bottom {
+    width: 260px;
+    margin: 30px auto 10px;
+    display: block;
+}
+
+/* CARD RAIN */
+.falling-card {
+    position: fixed;
+    top: -150px;
+    width: 120px;
+    z-index: 50;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ENVELOPE -->
+<div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="hint">✉️ Click to open</div>
+</div>
+
+<!-- LETTER -->
+<div class="letter" id="letter">
+    <h1>Happy 26th Birthday, Francis! 🎉</h1>
+    <h2>Level 26 unlocked ⚡</h2>
+
+    <!-- 🎉 Celebration GIF -->
+    <img src="cheer.gif" class="gif-top" alt="Pokemon cheering">
+
+    <img src="pikachu.png" class="pikachu" alt="Pikachu">
+
+    <div class="message">
+Happy birthday baby,
+I am so sorry for missing it.
+I love you so much more.
+
+I hope you have a great day.
+    </div>
+
+    <div class="signature">
+With love,<br>
+<strong>Tsuki 💛</strong>
+    </div>
+
+    <!-- 🎂 Birthday Pikachu GIF -->
+    <img src="pikachuhb.gif" class="gif-bottom" alt="Pikachu birthday">
+</div>
+
+<script>
+function openLetter() {
+    const env = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    env.classList.add("open");
+
+    setTimeout(() => {
+        env.classList.add("hidden");
+        letter.classList.add("show");
+        letter.scrollIntoView({ behavior: "smooth" });
+        rainCards(); // 🎴 START CARD RAIN
+    }, 1000);
+}
+
+/* POKEMON CARD RAIN */
+function rainCards() {
+    for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+            const card = document.createElement("img");
+            card.src = "cards.png";
+            card.className = "falling-card";
+            card.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(card);
+            setTimeout(() => card.remove(), 4000);
+        }, i * 120);
+    }
+}
+</script>
+
+</body>
+</html>
